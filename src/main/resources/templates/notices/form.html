@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${mode == 'create' ? 'Create Notice' : 'Edit Notice'} + ' - School Administration Center'"></title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">School Administration Center</div>
+    <nav class="topnav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/notices}">Notices</a>
+        <a th:href="@{/admin/teachers}">Teacher Access</a>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-secondary" type="submit">Logout</button>
+        </form>
+    </nav>
+</header>
+<main class="container narrow">
+    <div class="page-header">
+        <h1 th:text="${mode == 'create' ? 'Create Notice' : 'Edit Notice'}"></h1>
+    </div>
+
+    <form class="form-grid card" method="post"
+          th:action="${mode == 'create'} ? @{/admin/notices} : @{/admin/notices/{id}(id=${notice.id})}"
+          th:object="${notice}">
+        <label for="title">Title</label>
+        <input id="title" type="text" th:field="*{title}" required>
+
+        <label for="category">Category</label>
+        <input id="category" type="text" th:field="*{category}" required>
+
+        <label for="summary">Summary</label>
+        <textarea id="summary" th:field="*{summary}" rows="3" required></textarea>
+
+        <label for="visibility">Visibility</label>
+        <select id="visibility" th:field="*{visibility}" required>
+            <option value="ALL">ALL</option>
+            <option value="TEACHER_ONLY">TEACHER_ONLY</option>
+            <option value="ADMINISTRATOR_ONLY">ADMINISTRATOR_ONLY</option>
+        </select>
+
+        <label for="content">Content</label>
+        <textarea id="content" th:field="*{content}" rows="8" required></textarea>
+
+        <button type="submit" class="btn btn-primary" th:text="${mode == 'create' ? 'Publish Notice' : 'Update Notice'}"></button>
+    </form>
+</main>
+</body>
+</html>

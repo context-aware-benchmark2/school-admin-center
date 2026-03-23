@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices - School Administration Center</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">School Administration Center</div>
+    <nav class="topnav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/notices}">Notices</a>
+        <a th:if="${isAdmin}" th:href="@{/admin/teachers}">Teacher Access</a>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-secondary" type="submit">Logout</button>
+        </form>
+    </nav>
+</header>
+<main class="container">
+    <div class="page-header row-between">
+        <div>
+            <h1>School Notices</h1>
+            <p>Operational and academic updates</p>
+        </div>
+        <a class="btn btn-primary" th:if="${isAdmin}" th:href="@{/admin/notices/new}">Create Notice</a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Visibility</th>
+                <th>Details</th>
+                <th th:if="${isAdmin}">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="notice : ${notices}">
+                <td th:text="${notice.title}"></td>
+                <td th:text="${notice.category}"></td>
+                <td th:text="${#temporals.format(notice.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+                <td th:text="${notice.visibility}"></td>
+                <td><a class="btn btn-secondary" th:href="@{/notices/{id}(id=${notice.id})}">Open</a></td>
+                <td th:if="${isAdmin}" class="row-actions">
+                    <a class="btn btn-secondary" th:href="@{/admin/notices/{id}/edit(id=${notice.id})}">Edit</a>
+                    <form th:action="@{/admin/notices/{id}/delete(id=${notice.id})}" method="post">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

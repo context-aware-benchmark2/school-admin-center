@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Teacher Account - School Administration Center</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">School Administration Center</div>
+    <nav class="topnav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/notices}">Notices</a>
+        <a th:href="@{/admin/teachers}">Teacher Access</a>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-secondary" type="submit">Logout</button>
+        </form>
+    </nav>
+</header>
+<main class="container narrow">
+    <div class="page-header">
+        <h1>Create Teacher Account</h1>
+    </div>
+
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+    <form class="form-grid card" method="post" th:action="@{/admin/teachers}">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" name="fullName" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required>
+
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+            <option value="TEACHER">TEACHER</option>
+        </select>
+
+        <label for="department">Department</label>
+        <input id="department" type="text" name="department" required>
+
+        <label for="initialPassword">Initial Password</label>
+        <input id="initialPassword" type="password" name="initialPassword" required>
+
+        <button type="submit" class="btn btn-primary">Create Account</button>
+    </form>
+</main>
+</body>
+</html>

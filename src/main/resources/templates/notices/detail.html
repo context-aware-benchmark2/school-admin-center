@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notice Details - School Administration Center</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">School Administration Center</div>
+    <nav class="topnav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/notices}">Notices</a>
+        <a th:if="${account.role.name() == 'ADMINISTRATOR'}" th:href="@{/admin/teachers}">Teacher Access</a>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-secondary" type="submit">Logout</button>
+        </form>
+    </nav>
+</header>
+<main class="container narrow">
+    <div class="card">
+        <h1 th:text="${notice.title}"></h1>
+        <div class="meta-grid">
+            <div><strong>Category:</strong> <span th:text="${notice.category}"></span></div>
+            <div><strong>Visibility:</strong> <span th:text="${notice.visibility}"></span></div>
+            <div><strong>Published By:</strong> <span th:text="${notice.publishedBy}"></span></div>
+            <div><strong>Date:</strong> <span th:text="${#temporals.format(notice.createdAt, 'yyyy-MM-dd HH:mm')}"></span></div>
+        </div>
+        <p class="summary" th:text="${notice.summary}"></p>
+        <div class="detail-content" th:text="${notice.content}"></div>
+        <a class="btn btn-primary" th:href="@{/notices}">Back to Notices</a>
+    </div>
+</main>
+</body>
+</html>

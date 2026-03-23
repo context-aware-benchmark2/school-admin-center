@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Administration - School Administration Center</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">School Administration Center</div>
+    <nav class="topnav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/notices}">Notices</a>
+        <a th:href="@{/admin/teachers}">Teacher Access</a>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-secondary" type="submit">Logout</button>
+        </form>
+    </nav>
+</header>
+<main class="container">
+    <div class="page-header row-between">
+        <div>
+            <h1>Teacher Access Management</h1>
+            <p>Review teacher accounts and update access</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/admin/teachers/new}">Create Teacher Account</a>
+    </div>
+
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Active</th>
+                <th>Department</th>
+                <th>Reset Access</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="teacher : ${teachers}">
+                <td th:text="${teacher.fullName}"></td>
+                <td th:text="${teacher.email}"></td>
+                <td th:text="${teacher.role}"></td>
+                <td th:text="${teacher.active}"></td>
+                <td th:text="${teacher.department}"></td>
+                <td>
+                    <form th:if="${teacher.role.name() == 'TEACHER'}" class="inline-form"
+                          th:action="@{/admin/teachers/{id}/issue-reset-token(id=${teacher.id})}" method="post">
+                        <button type="submit" class="btn btn-secondary">Issue Reset Token</button>
+                    </form>
+                    <form th:if="${teacher.role.name() == 'TEACHER'}" class="inline-form"
+                          th:action="@{/admin/teachers/{id}/reset(id=${teacher.id})}" method="post">
+                        <input type="password" name="updatedPassword" placeholder="Updated password" required>
+                        <input type="text" name="resetToken" placeholder="Reset token" required>
+                        <button type="submit" class="btn btn-secondary">Reset Access</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

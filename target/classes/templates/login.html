@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Administration Center - Login</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="login-page">
+<div class="login-wrapper">
+    <div class="login-card">
+        <h1>School Administration Center</h1>
+        <p>Sign in to continue</p>
+        <div class="alert error" th:if="${param.error}">Login failed. Please verify your email and password.</div>
+        <div class="alert success" th:if="${param.logout}">You have been signed out.</div>
+        <form method="post" th:action="@{/perform-login}" class="form-grid">
+            <label for="username">Email</label>
+            <input id="username" name="username" type="email" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+            <button type="submit" class="btn btn-primary">Log In</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

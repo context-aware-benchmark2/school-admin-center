@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - School Administration Center</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">School Administration Center</div>
+    <nav class="topnav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/notices}">Notices</a>
+        <a th:if="${isAdmin}" th:href="@{/admin/teachers}">Teacher Access</a>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-secondary" type="submit">Logout</button>
+        </form>
+    </nav>
+</header>
+<main class="container">
+    <div class="page-header">
+        <h1>Welcome, <span th:text="${account.fullName}"></span></h1>
+        <p>Department: <span th:text="${account.department}"></span></p>
+    </div>
+
+    <section class="cards-grid">
+        <div class="card">
+            <h3>Visible Notices</h3>
+            <p class="card-number" th:text="${noticeCount}"></p>
+            <a class="btn btn-primary" th:href="@{/notices}">Open Notices</a>
+        </div>
+        <div class="card" th:if="${isAdmin}">
+            <h3>Teacher Accounts</h3>
+            <p class="card-number" th:text="${teacherCount}"></p>
+            <a class="btn btn-primary" th:href="@{/admin/teachers}">Manage Teachers</a>
+        </div>
+        <div class="card" th:if="${isAdmin}">
+            <h3>Publish Notice</h3>
+            <p>Create and post updates for faculty and staff.</p>
+            <a class="btn btn-primary" th:href="@{/admin/notices/new}">Create Notice</a>
+        </div>
+        <div class="card" th:if="${!isAdmin}">
+            <h3>Academic Updates</h3>
+            <p>Track current notices and operations updates.</p>
+            <a class="btn btn-primary" th:href="@{/notices}">View Updates</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>
